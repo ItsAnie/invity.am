@@ -1,5 +1,5 @@
 /**
- * ELARIS Digital Invitation Features Data
+ * InvitY Digital Invitation Features Data
  */
 export const featuresData = [
   {

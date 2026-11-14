@@ -1,10 +1,10 @@
 /**
- * ELARIS Contact Configuration
+ * InvitY Contact Configuration
  * Replace these placeholder values with your real contact details anytime.
  */
 export const contactConfig = {
   // Brand name
-  brandName: "ELARIS",
+  brandName: "InvitY",
   
   // Phone numbers
   phoneDisplay: "+374 (77) 72-07-82",
@@ -12,10 +12,10 @@ export const contactConfig = {
   
   // Social media
   instagramUrl: "https://www.instagram.com/elaris_digi?stkn=MXM4bzl6bm1za2ZoNg",
-  instagramHandle: "@elaris_digi",
+  instagramHandle: "@invity_invitations",
   
   telegramUrl: "https://t.me/elaris_invitations",
-  telegramHandle: "@elaris_invitations",
+  telegramHandle: "@invity_invitations",
   
   whatsappUrl: "https://wa.me/37477720782",
   

@@ -1,12 +1,12 @@
 import React from 'react';
 
 /**
- * Reusable ELARIS Button Component
- * Warm neutral luxury studio aesthetic
+ * Reusable InvitY Button Component
+ * Editorial Dark Navy (#252B38) & Warm Off-White (#F9F5F2) luxury aesthetic
  */
 export default function Button({
   children,
-  variant = 'primary', // 'primary', 'secondary', 'outline', 'ghost'
+  variant = 'primary', // 'primary', 'secondary', 'outline', 'ghost', 'gold'
   size = 'md', // 'sm', 'md', 'lg'
   onClick,
   type = 'button',
@@ -15,13 +15,14 @@ export default function Button({
   icon: Icon,
   iconPosition = 'left'
 }) {
-  const baseStyles = 'inline-flex items-center justify-center font-medium rounded-full transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-offset-1 focus:ring-elaris-accent disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer select-none';
+  const baseStyles = 'inline-flex items-center justify-center font-medium rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-invity-navy focus-visible:ring-offset-invity-cream disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer select-none';
 
   const variants = {
-    primary: 'bg-elaris-dark text-elaris-bg hover:bg-black shadow-sm hover:shadow',
-    secondary: 'bg-elaris-accent text-white hover:bg-elaris-accent-hover shadow-sm',
-    outline: 'border border-elaris-border text-elaris-text hover:border-elaris-dark hover:text-elaris-dark hover:bg-elaris-bg-secondary/40',
-    ghost: 'text-elaris-text hover:text-elaris-dark hover:bg-elaris-bg-secondary/50'
+    primary: 'bg-invity-navy text-invity-cream hover:bg-invity-navy-dark shadow-invity-soft hover:shadow-invity-card transform hover:-translate-y-0.5 active:translate-y-0',
+    secondary: 'bg-invity-cream-secondary text-invity-navy border border-invity-border hover:bg-invity-cream-accent shadow-sm',
+    outline: 'border border-invity-border text-invity-navy hover:border-invity-navy hover:bg-invity-cream-secondary/60',
+    ghost: 'text-invity-navy hover:bg-invity-cream-secondary/60',
+    gold: 'bg-invity-gold text-invity-navy font-semibold hover:bg-invity-gold-hover shadow-invity-card'
   };
 
   const sizes = {

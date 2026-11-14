@@ -1,16 +1,16 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Search, SlidersHorizontal, RefreshCw } from 'lucide-react';
+import { Search, SlidersHorizontal, RefreshCw, Sparkles } from 'lucide-react';
 import invitationsData from '../../data/invitations';
 import InvitationCard from '../ui/InvitationCard';
 import useTranslation from '../../hooks/useTranslation';
 import { fetchInvitations } from '../../services/api';
 
-export default function CatalogSection({ selectedCategory, onCategoryChange, onOrderInvitation }) {
+export default function CatalogSection({ selectedCategory, onCategoryChange, onOrderInvitation, darkSection = false }) {
   const { t, getLocalized } = useTranslation();
   const [searchQuery, setSearchQuery] = useState('');
   const [invitations, setInvitations] = useState(invitationsData);
 
-  // Strictly 5 categories + All
+  // Exactly 5 categories + All
   const filterTabs = [
     { key: 'all', label: t('catalog.filterAll') },
     { key: 'wedding', label: t('catalog.filterWedding') },
@@ -20,7 +20,7 @@ export default function CatalogSection({ selectedCategory, onCategoryChange, onO
     { key: 'corporate', label: t('catalog.filterCorporate') },
   ];
 
-  // Try fetching fresh data from backend, fallback to static
+  // Try fetching fresh data from backend, fallback seamlessly to static data
   useEffect(() => {
     let isMounted = true;
 
@@ -30,11 +30,11 @@ export default function CatalogSection({ selectedCategory, onCategoryChange, onO
           selectedCategory === 'all' ? '' : selectedCategory
         );
 
-        if (isMounted && Array.isArray(data)) {
+        if (isMounted && Array.isArray(data) && data.length > 0) {
           setInvitations(data);
         }
       } catch (error) {
-        console.error('Failed to load invitations:', error);
+        // Fallback remains active
       }
     }
 
@@ -63,16 +63,37 @@ export default function CatalogSection({ selectedCategory, onCategoryChange, onO
   }, [invitations, selectedCategory, searchQuery, getLocalized]);
 
   return (
-    <section id="invitations" className="py-20 md:py-28 bg-elaris-bg relative">
+    <section
+      id="invitations"
+      className={`py-20 md:py-28 relative ${
+        darkSection
+          ? 'bg-[#1E232F] text-invity-cream border-t border-white/10'
+          : 'bg-invity-cream text-invity-navy border-t border-invity-border/60'
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">
-
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-elaris-dark tracking-tight">
+          <span
+            className={`text-xs uppercase tracking-[0.2em] font-semibold mb-2.5 block ${
+              darkSection ? 'text-invity-gold' : 'text-invity-text-muted'
+            }`}
+          >
+            {t('catalog.badge')}
+          </span>
+          <h2
+            className={`font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight ${
+              darkSection ? 'text-invity-cream' : 'text-invity-navy'
+            }`}
+          >
             {t('catalog.title')}
           </h2>
 
-          <p className="mt-3.5 text-sm sm:text-base text-elaris-text-muted leading-relaxed">
+          <p
+            className={`mt-3.5 text-sm sm:text-base leading-relaxed ${
+              darkSection ? 'text-invity-text-muted-on-dark' : 'text-invity-text-muted'
+            }`}
+          >
             {t('catalog.subtitle')}
           </p>
         </div>
@@ -81,40 +102,61 @@ export default function CatalogSection({ selectedCategory, onCategoryChange, onO
         <div className="space-y-6 mb-12">
           {/* Search Input */}
           <div className="max-w-md mx-auto relative">
-            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-elaris-text-muted">
-              <Search className="w-4 h-4" />
+            <div
+              className={`absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none ${
+                darkSection ? 'text-white/40' : 'text-invity-text-muted'
+              }`}
+            >
+              <Search className="w-4 h-4" aria-hidden="true" />
             </div>
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t('catalog.searchPlaceholder')}
-              className="w-full pl-11 pr-4 py-2.5 rounded-full bg-elaris-bg-card border border-elaris-border focus:border-elaris-accent text-sm text-elaris-text placeholder-elaris-text-muted/60 transition-all outline-none shadow-sm"
+              aria-label={t('catalog.searchPlaceholder')}
+              className={`w-full pl-11 pr-10 py-3 rounded-full text-sm transition-all outline-none shadow-sm focus-visible:ring-2 ${
+                darkSection
+                  ? 'bg-white/[0.06] border border-white/15 text-invity-cream placeholder-white/40 focus:border-invity-gold focus-visible:ring-invity-gold/40'
+                  : 'bg-invity-cream-card border border-invity-border text-invity-navy placeholder-invity-text-muted/60 focus:border-invity-navy focus-visible:ring-invity-navy/30'
+              }`}
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute inset-y-0 right-0 pr-4 flex items-center text-xs text-elaris-text-muted hover:text-elaris-text"
+                aria-label="Clear search"
+                className={`absolute inset-y-0 right-0 pr-4 flex items-center text-xs cursor-pointer focus-visible:outline-none ${
+                  darkSection ? 'text-white/50 hover:text-white' : 'text-invity-text-muted hover:text-invity-navy'
+                }`}
               >
                 ✕
               </button>
             )}
           </div>
 
-          {/* Category Tabs: Exactly 5 categories + All */}
-          <div className="flex items-center justify-start sm:justify-center overflow-x-auto pb-2 scrollbar-none gap-2 px-2">
+          {/* Category Tabs */}
+          <div
+            role="tablist"
+            aria-label="Filter invitations by category"
+            className="flex items-center justify-start sm:justify-center overflow-x-auto pb-2 scrollbar-none gap-2 px-2"
+          >
             {filterTabs.map((tab) => {
               const isActive = (selectedCategory || 'all') === tab.key;
               return (
                 <button
                   key={tab.key}
-                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
                   onClick={() => onCategoryChange && onCategoryChange(tab.key)}
-                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 cursor-pointer ${
+                  className={`px-4 py-2 rounded-full text-xs font-medium tracking-wide whitespace-nowrap transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${
                     isActive
-                      ? 'bg-elaris-dark text-elaris-bg shadow-sm'
-                      : 'bg-elaris-bg-card text-elaris-text hover:bg-elaris-bg-secondary/70 border border-elaris-border/70'
+                      ? darkSection
+                        ? 'bg-invity-gold text-invity-navy font-semibold shadow-invity-card'
+                        : 'bg-invity-navy text-invity-cream shadow-invity-card font-semibold'
+                      : darkSection
+                      ? 'bg-white/[0.05] text-white/70 hover:bg-white/[0.1] border border-white/10 hover:text-white'
+                      : 'bg-invity-cream-card text-invity-navy hover:bg-invity-cream-secondary border border-invity-border'
                   }`}
                 >
                   {tab.label}
@@ -124,22 +166,27 @@ export default function CatalogSection({ selectedCategory, onCategoryChange, onO
           </div>
         </div>
 
-        {/* Catalog Grid */}
+        {/* Invitation Grid */}
         {filteredInvitations.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-7">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {filteredInvitations.map((invitation) => (
               <InvitationCard
                 key={invitation.id}
                 invitation={invitation}
                 onOrder={onOrderInvitation}
+                darkTheme={darkSection}
               />
             ))}
           </div>
         ) : (
-          /* Empty Search State */
-          <div className="text-center py-16 px-4 bg-elaris-bg-card rounded-2xl border border-dashed border-elaris-border max-w-md mx-auto">
-            <SlidersHorizontal className="w-8 h-8 mx-auto text-elaris-text-muted/60 mb-3" />
-            <p className="text-sm text-elaris-text-muted">
+          <div
+            className={`text-center py-16 px-4 rounded-3xl border ${
+              darkSection
+                ? 'bg-white/[0.03] border-white/10'
+                : 'bg-invity-cream-card border-invity-border'
+            }`}
+          >
+            <p className="text-sm text-invity-text-muted">
               {t('catalog.noResults')}
             </p>
             <button
@@ -148,10 +195,9 @@ export default function CatalogSection({ selectedCategory, onCategoryChange, onO
                 setSearchQuery('');
                 onCategoryChange && onCategoryChange('all');
               }}
-              className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium bg-elaris-bg border border-elaris-border text-elaris-text hover:bg-elaris-bg-secondary transition-colors"
+              className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium bg-invity-navy text-invity-cream hover:bg-invity-navy-dark transition-colors cursor-pointer"
             >
-              <RefreshCw className="w-3.5 h-3.5" />
-              <span>{t('catalog.filterAll')}</span>
+              <span>{t('catalog.resetFilter')}</span>
             </button>
           </div>
         )}

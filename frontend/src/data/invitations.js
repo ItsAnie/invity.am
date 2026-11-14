@@ -1,5 +1,5 @@
 /**
- * ELARIS Digital Invitations Catalog Data
+ * InvitY Digital Invitations Catalog Data
  *
  * Each invitation is completely data-driven.
  * Categories: wedding, engagement, birthday, baptism, corporate

@@ -1,5 +1,5 @@
 /**
- * ELARIS Pricing Packages Data
+ * InvitY Pricing Packages Data
  * Stored separately and fully translatable
  */
 export const pricingData = [

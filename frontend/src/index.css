@@ -10,19 +10,40 @@
   }
 
   body {
-    background-color: #F7F3EE;
-    color: #3F3A36;
+    background-color: #F9F5F2;
+    color: #252B38;
     font-family: "Noto Sans Armenian", "Plus Jakarta Sans", system-ui, sans-serif;
     overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: "Noto Serif Armenian", "Playfair Display", Georgia, serif;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
   }
 
   section {
     scroll-margin-top: 5rem;
+  }
+
+  /* Accessible keyboard focus rings in InvitY Dark Navy */
+  :focus-visible {
+    outline: 2px solid #252B38;
+    outline-offset: 2px;
+  }
+
+  button:focus:not(:focus-visible),
+  a:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -33,23 +54,15 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #F7F3EE;
+  background: #F9F5F2;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #DDD4CA;
+  background: #252B38;
   border-radius: 9999px;
+  border: 2px solid #F9F5F2;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #B8A79A;
-}
-
-/* Hide scrollbar utility */
-.scrollbar-none::-webkit-scrollbar {
-  display: none;
-}
-.scrollbar-none {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+  background: #1A1F29;
 }

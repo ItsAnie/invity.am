@@ -1,6 +1,6 @@
 {
   "brand": {
-    "name": "ELARIS",
+    "name": "InvitY",
     "subtitle": "Digital Invitations"
   },
   "nav": {
@@ -18,7 +18,7 @@
   "hero": {
     "badge": "Elegant Digital Invitations",
     "title": "Your special moments in one beautiful link",
-    "description": "ELARIS crafts personalized, elegant, and interactive digital invitations for life's most meaningful events. Seamless guest RSVP confirmation, interactive navigation maps, and ambient background music — delivered in a single tap.",
+    "description": "InvitY crafts personalized, elegant, and interactive digital invitations for life's most meaningful events. Seamless guest RSVP confirmation, interactive navigation maps, and ambient background music — delivered in a single tap.",
     "viewInvitations": "View Invitations",
     "createInvitation": "Create My Invitation",
     "stats": {
@@ -46,7 +46,7 @@
   "occasions": {
     "badge": "Milestones",
     "title": "Celebrated Occasions",
-    "subtitle": "ELARIS is thoughtfully designed for each and every cherished celebration throughout your journey",
+    "subtitle": "InvitY is thoughtfully designed for each and every cherished celebration throughout your journey",
     "items": {
       "wedding": {
         "title": "Weddings",
@@ -244,10 +244,18 @@
     },
     "messages": {
       "successTitle": "Thank you! Your order has been placed.",
-      "successDesc": "An ELARIS coordinator will reach out to you shortly to begin personalizing your invitation.",
+      "successDesc": "An InvitY coordinator will reach out to you shortly to begin personalizing your invitation.",
       "errorTitle": "An error occurred",
       "errorDesc": "Please check your input details or contact our team directly via phone.",
       "validationError": "Please fill in all required fields (*)"
+    },
+    "modal": {
+      "title": "Thank You for Choosing InvitY",
+      "subtitle": "Your order has been submitted successfully.",
+      "prompt": "How would you like to connect with our studio to discuss and finalize your invitation?",
+      "instagramButton": "Contact via Instagram",
+      "whatsappButton": "Contact via WhatsApp",
+      "closeButton": "Close"
     }
   },
   "contact": {
@@ -303,7 +311,7 @@
       },
       {
         "q": "How do I receive the final invitation?",
-        "a": "You receive a beautiful dedicated link (e.g. elaris.am/your-event) that you can easily copy and share via WhatsApp, Telegram, Instagram, or SMS."
+        "a": "You receive a beautiful dedicated link (e.g. invity.am/your-event) that you can easily copy and share via WhatsApp, Telegram, Instagram, or SMS."
       },
       {
         "q": "How long does the invitation link remain active?",
@@ -312,7 +320,7 @@
     ]
   },
   "footer": {
-    "brandDescription": "ELARIS — Premium digital invitations for life's most meaningful celebrations. Elegance, innovation, and emotion in one link.",
+    "brandDescription": "InvitY — Premium digital invitations for life's most meaningful celebrations. Elegance, innovation, and emotion in one link.",
     "quickLinks": "Quick Links",
     "occasions": "Occasions",
     "contactInfo": "Contact Information",

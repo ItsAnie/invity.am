@@ -1,33 +1,31 @@
 import React from 'react';
-import { ArrowUp, Instagram, Send, Phone, Mail, MapPin } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { ArrowUp, Instagram, Send, Phone, MapPin, Sparkles } from 'lucide-react';
 import Logo from '../ui/Logo';
 import contactConfig from '../../data/contactConfig';
 import useTranslation from '../../hooks/useTranslation';
 
 export default function Footer() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const scrollToSection = (id) => {
-    const elem = document.getElementById(id);
-    if (elem) {
-      const yOffset = -80;
-      const y = elem.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
+  const handleNav = (path) => {
+    navigate(path);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const navLinks = [
-    { id: 'hero', label: t('nav.home') },
-    { id: 'invitations', label: t('nav.invitations') },
-    { id: 'occasions', label: t('nav.occasions') },
-    { id: 'how-it-works', label: t('nav.howItWorks') },
-    { id: 'pricing', label: t('nav.pricing') },
-    { id: 'faq', label: t('nav.faq') },
-    { id: 'contact', label: t('nav.contact') },
+    { path: '/', label: t('nav.home') },
+    { path: '/invitations', label: t('nav.invitations') },
+    { path: '/occasions', label: t('nav.occasions') },
+    { path: '/how-it-works', label: t('nav.howItWorks') },
+    { path: '/pricing', label: t('nav.pricing') },
+    { path: '/contact', label: t('nav.contact') },
+    { path: '/order', label: t('nav.orderCta') },
   ];
 
   const occasionLinks = [
@@ -39,13 +37,23 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-elaris-bg-secondary/40 border-t border-elaris-border pt-16 pb-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-elaris-border/70">
+    <footer className="bg-[#1C212C] text-invity-cream border-t border-white/10 pt-16 pb-12 relative overflow-hidden">
+      {/* Delicate background ambient glow */}
+      <div
+        className="absolute top-0 left-1/4 w-96 h-96 bg-invity-gold/5 rounded-full blur-3xl pointer-events-none"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute bottom-0 right-10 w-80 h-80 bg-white/[0.02] rounded-full blur-3xl pointer-events-none"
+        aria-hidden="true"
+      />
+
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/10">
           {/* Col 1 & 2: Brand & Description */}
           <div className="lg:col-span-2 space-y-4">
-            <Logo size="lg" showSubtitle={true} onClick={scrollToTop} />
-            <p className="text-sm text-elaris-text-muted leading-relaxed max-w-sm pt-2">
+            <Logo variant="light" size="lg" showSubtitle={true} onClick={scrollToTop} />
+            <p className="text-sm text-invity-text-muted-on-dark leading-relaxed max-w-sm pt-2">
               {t('footer.brandDescription')}
             </p>
 
@@ -56,25 +64,37 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="w-10 h-10 rounded-full bg-white border border-elaris-border flex items-center justify-center text-elaris-text hover:text-elaris-accent hover:border-elaris-accent transition-colors shadow-sm"
+                className="w-10 h-10 rounded-full bg-white/[0.06] border border-white/15 flex items-center justify-center text-invity-cream hover:text-invity-gold hover:border-invity-gold/60 hover:bg-white/[0.12] transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-invity-gold/40"
               >
-                <Instagram className="w-4 h-4" />
+                <Instagram className="w-4 h-4" aria-hidden="true" />
               </a>
+              {contactConfig.telegramUrl && (
+                <a
+                  href={contactConfig.telegramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Telegram"
+                  className="w-10 h-10 rounded-full bg-white/[0.06] border border-white/15 flex items-center justify-center text-invity-cream hover:text-invity-gold hover:border-invity-gold/60 hover:bg-white/[0.12] transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-invity-gold/40"
+                >
+                  <Send className="w-4 h-4" aria-hidden="true" />
+                </a>
+              )}
             </div>
           </div>
 
           {/* Col 3: Navigation */}
           <div>
-            <h4 className="font-serif text-base font-semibold text-elaris-text mb-4">
-              {t('footer.quickLinks')}
+            <h4 className="font-serif text-base font-semibold text-invity-cream mb-4 flex items-center gap-2">
+              <Sparkles className="w-3.5 h-3.5 text-invity-gold" aria-hidden="true" />
+              <span>{t('footer.quickLinks')}</span>
             </h4>
-            <ul className="space-y-2.5 text-sm text-elaris-text-muted">
+            <ul className="space-y-2.5 text-sm text-invity-text-muted-on-dark">
               {navLinks.map((item) => (
-                <li key={item.id}>
+                <li key={item.path}>
                   <button
                     type="button"
-                    onClick={() => scrollToSection(item.id)}
-                    className="hover:text-elaris-accent transition-colors text-left"
+                    onClick={() => handleNav(item.path)}
+                    className="hover:text-invity-cream transition-colors text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-invity-gold/40 rounded"
                   >
                     {item.label}
                   </button>
@@ -85,16 +105,16 @@ export default function Footer() {
 
           {/* Col 4: Occasions */}
           <div>
-            <h4 className="font-serif text-base font-semibold text-elaris-text mb-4">
+            <h4 className="font-serif text-base font-semibold text-invity-cream mb-4">
               {t('footer.occasions')}
             </h4>
-            <ul className="space-y-2.5 text-sm text-elaris-text-muted">
+            <ul className="space-y-2.5 text-sm text-invity-text-muted-on-dark">
               {occasionLinks.map((item) => (
                 <li key={item.key}>
                   <button
                     type="button"
-                    onClick={() => scrollToSection('invitations')}
-                    className="hover:text-elaris-accent transition-colors text-left"
+                    onClick={() => handleNav(`/invitations?category=${item.key}`)}
+                    className="hover:text-invity-cream transition-colors text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-invity-gold/40 rounded"
                   >
                     {item.label}
                   </button>
@@ -103,21 +123,21 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Col 5: Contact Info & Lang */}
+          {/* Col 5: Contact Info */}
           <div className="space-y-4">
-            <h4 className="font-serif text-base font-semibold text-elaris-text mb-4">
+            <h4 className="font-serif text-base font-semibold text-invity-cream mb-4">
               {t('footer.contactInfo')}
             </h4>
-            <div className="space-y-2.5 text-sm text-elaris-text-muted">
+            <div className="space-y-2.5 text-sm text-invity-text-muted-on-dark">
               <a
                 href={`tel:${contactConfig.phoneRaw}`}
-                className="flex items-center gap-2 hover:text-elaris-accent transition-colors"
+                className="flex items-center gap-2 hover:text-invity-cream transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-invity-gold/40 rounded"
               >
-                <Phone className="w-4 h-4 text-elaris-accent flex-shrink-0" />
+                <Phone className="w-4 h-4 text-invity-gold flex-shrink-0" aria-hidden="true" />
                 <span>{contactConfig.phoneDisplay}</span>
               </a>
               <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-elaris-accent flex-shrink-0" />
+                <MapPin className="w-4 h-4 text-invity-gold flex-shrink-0" aria-hidden="true" />
                 <span>{contactConfig.location}</span>
               </div>
             </div>
@@ -125,18 +145,19 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-elaris-text-muted">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-invity-text-muted-on-dark">
           <div>
-            © {new Date().getFullYear()} ELARIS. {t('footer.rights')}
+            © {new Date().getFullYear()} InvitY. {t('footer.rights')}
           </div>
 
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-elaris-border hover:border-elaris-text hover:text-elaris-text transition-colors shadow-sm"
+            aria-label={t('footer.backToTop')}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/[0.06] border border-white/15 hover:border-invity-gold hover:text-invity-cream hover:bg-white/[0.12] transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-invity-gold/40 cursor-pointer"
           >
             <span>{t('footer.backToTop')}</span>
-            <ArrowUp className="w-3.5 h-3.5" />
+            <ArrowUp className="w-3.5 h-3.5 text-invity-gold" aria-hidden="true" />
           </button>
         </div>
       </div>

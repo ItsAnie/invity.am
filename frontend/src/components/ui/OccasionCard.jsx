@@ -26,37 +26,48 @@ export default function OccasionCard({ occasion, onSelect }) {
   const title = t(`occasions.items.${occasion.categoryKey}.title`);
   const description = t(`occasions.items.${occasion.categoryKey}.description`);
 
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onSelect && onSelect(occasion.categoryKey);
+    }
+  };
+
   return (
     <div
+      role="button"
+      tabIndex={0}
       onClick={() => onSelect && onSelect(occasion.categoryKey)}
-      className="group relative bg-elaris-bg-card rounded-2xl p-6 border border-elaris-border hover:border-elaris-accent/70 shadow-elaris-soft hover:shadow-elaris-card transition-all duration-300 cursor-pointer flex flex-col justify-between overflow-hidden transform hover:-translate-y-1"
+      onKeyDown={handleKeyDown}
+      className="group relative bg-invity-cream-card rounded-2xl p-6 border border-invity-border hover:border-invity-navy/60 shadow-invity-soft hover:shadow-invity-card transition-all duration-300 cursor-pointer flex flex-col justify-between overflow-hidden transform hover:-translate-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-invity-navy/30 select-none"
+      aria-label={`${title} - ${t('catalog.title')}`}
     >
       <div>
         {/* Icon & Category Tag Header */}
         <div className="flex items-center justify-between mb-4">
-          <div className="w-11 h-11 rounded-xl bg-elaris-bg-secondary/60 flex items-center justify-center text-elaris-text group-hover:bg-elaris-dark group-hover:text-elaris-bg transition-all duration-200">
-            <IconComponent className="w-5 h-5 stroke-[1.5]" />
+          <div className="w-11 h-11 rounded-xl bg-invity-cream-secondary flex items-center justify-center text-invity-navy group-hover:bg-invity-navy group-hover:text-invity-cream transition-all duration-200 shadow-sm">
+            <IconComponent className="w-5 h-5 stroke-[1.6]" aria-hidden="true" />
           </div>
-          <span className="text-[10px] uppercase tracking-wider font-semibold text-elaris-text-muted px-2 py-0.5 rounded-full bg-elaris-bg-secondary/40">
+          <span className="text-[10px] uppercase tracking-wider font-semibold text-invity-text-muted px-2.5 py-0.5 rounded-full bg-invity-cream-secondary group-hover:bg-invity-cream-accent transition-colors">
             {occasion.tag}
           </span>
         </div>
 
         {/* Title */}
-        <h3 className="font-serif text-lg font-medium text-elaris-dark group-hover:text-black transition-colors">
+        <h3 className="font-serif text-lg font-medium text-invity-navy group-hover:text-black transition-colors">
           {title}
         </h3>
 
         {/* Description */}
-        <p className="mt-2 text-xs text-elaris-text-muted leading-relaxed">
+        <p className="mt-2 text-xs text-invity-text-muted leading-relaxed">
           {description}
         </p>
       </div>
 
       {/* Footer Link Prompt */}
-      <div className="mt-5 pt-3 border-t border-elaris-border/50 flex items-center justify-between text-xs font-medium text-elaris-text-muted group-hover:text-elaris-dark transition-colors">
+      <div className="mt-5 pt-3.5 border-t border-invity-border/60 flex items-center justify-between text-xs font-medium text-invity-text-muted group-hover:text-invity-navy transition-colors">
         <span>{t('catalog.title')}</span>
-        <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform opacity-70" />
+        <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1.5 transition-transform opacity-70 group-hover:opacity-100" aria-hidden="true" />
       </div>
     </div>
   );

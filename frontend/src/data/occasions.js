@@ -1,5 +1,5 @@
 /**
- * ELARIS Occasions Data
+ * InvitY Occasions Data
  * Data-driven configuration for 5 core celebration categories
  */
 export const occasionsData = [

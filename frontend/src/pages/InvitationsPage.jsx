@@ -30,7 +30,7 @@ export default function InvitationsPage() {
   };
 
   return (
-    <div className="pt-24 md:pt-28 min-h-screen">
+    <div className="pt-24 md:pt-28 min-h-screen bg-invity-cream">
       <CatalogSection
         selectedCategory={selectedCategory}
         onCategoryChange={handleCategoryChange}

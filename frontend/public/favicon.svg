@@ -1,5 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#F5F1E9" />
-  <path d="M48 16 C48 21 52 25 57 25 C52 25 48 29 48 34 C48 29 44 25 39 25 C44 25 48 21 48 16 Z" fill="#27AE60" />
-  <text x="14" y="46" font-family="Georgia, serif" font-size="40" font-style="italic" font-weight="600" fill="#555846">E</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="16" fill="#252B38" />
+  <!-- Delicate luxury sparkle in top-right -->
+  <path d="M46 14 C46 17.5 48.5 20 52 20 C48.5 20 46 22.5 46 26 C46 22.5 43.5 20 40 20 C43.5 20 46 17.5 46 14 Z" fill="#C5B49D" />
+  <!-- Elegant Calligraphy 'I' matching the InvitY style -->
+  <text x="32" y="46" font-family="'Playfair Display', 'Noto Serif Armenian', Georgia, serif" font-size="40" font-style="italic" font-weight="600" text-anchor="middle" fill="#F9F5F2">I</text>
+  <!-- Subtle baseline accent dot -->
+  <circle cx="32" cy="52" r="1.5" fill="#C5B49D" />
 </svg>
