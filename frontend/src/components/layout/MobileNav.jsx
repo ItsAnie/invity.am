@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { X, ArrowRight } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { X, ArrowRight, ChevronDown } from 'lucide-react';
 import Logo from '../ui/Logo';
 import LanguageSwitcher from './LanguageSwitcher';
 import useTranslation from '../../hooks/useTranslation';
@@ -8,11 +8,14 @@ export default function MobileNav({
   isOpen,
   onClose,
   navItems,
+  occasionCategories = [],
   onNavigate,
   onOrderClick,
-  isItemActive
+  isItemActive,
+  isCategoryActive
 }) {
   const { t } = useTranslation();
+  const [isInvitationsExpanded, setIsInvitationsExpanded] = useState(true);
 
   // Lock body scroll and handle Escape key when open
   useEffect(() => {
@@ -52,7 +55,7 @@ export default function MobileNav({
       />
 
       {/* Drawer: slides in smoothly from right */}
-      <div className="fixed inset-y-0 right-0 max-w-xs w-full bg-invity-cream shadow-invity-dark flex flex-col justify-between p-6 z-10 border-l border-invity-border animate-slide-left">
+      <div className="fixed inset-y-0 right-0 max-w-xs w-full bg-invity-cream shadow-invity-dark flex flex-col justify-between p-6 z-10 border-l border-invity-border animate-slide-left overflow-y-auto">
         {/* Header */}
         <div>
           <div className="flex items-center justify-between pb-4 border-b border-invity-border/80">
@@ -71,6 +74,72 @@ export default function MobileNav({
           <nav className="mt-6 flex flex-col space-y-1">
             {navItems.map((item) => {
               const active = isItemActive ? isItemActive(item) : false;
+
+              // Expandable Accordion for "Հրավիրատոմսեր"
+              if (item.id === 'invitations') {
+                return (
+                  <div key={item.id} className="flex flex-col">
+                    <button
+                      type="button"
+                      onClick={() => setIsInvitationsExpanded((prev) => !prev)}
+                      className={`w-full text-left py-3 px-3.5 rounded-xl text-sm font-medium transition-all flex items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-invity-navy/30 ${
+                        active
+                          ? 'bg-invity-navy text-invity-cream font-semibold shadow-sm'
+                          : 'text-invity-navy hover:bg-invity-cream-secondary'
+                      }`}
+                      aria-expanded={isInvitationsExpanded}
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform duration-200 ${
+                          isInvitationsExpanded
+                            ? 'rotate-180 text-invity-gold'
+                            : active
+                            ? 'text-invity-cream/70'
+                            : 'opacity-40'
+                        }`}
+                      />
+                    </button>
+
+                    {/* Expandable Categories Submenu */}
+                    {isInvitationsExpanded && occasionCategories.length > 0 && (
+                      <div className="my-1.5 ml-2.5 pl-3 border-l-2 border-invity-border/80 flex flex-col space-y-1">
+                        {occasionCategories.map((cat) => {
+                          const catActive = isCategoryActive ? isCategoryActive(cat) : false;
+                          const IconComp = cat.icon;
+                          return (
+                            <button
+                              key={cat.id}
+                              type="button"
+                              onClick={() => {
+                                onNavigate(cat.path);
+                                onClose();
+                              }}
+                              className={`w-full text-left py-2 px-2.5 rounded-xl text-xs font-medium transition-all flex items-center gap-2.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-invity-navy/30 ${
+                                catActive
+                                  ? 'bg-invity-navy text-invity-cream font-semibold shadow-xs'
+                                  : 'text-invity-navy hover:bg-invity-cream-secondary'
+                              }`}
+                            >
+                              <div
+                                className={`w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0 ${
+                                  catActive
+                                    ? 'bg-invity-navy-light text-invity-gold'
+                                    : 'bg-invity-cream-secondary text-invity-navy'
+                                }`}
+                              >
+                                <IconComp className="w-3.5 h-3.5 stroke-[1.8]" />
+                              </div>
+                              <span className="truncate">{cat.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
               return (
                 <button
                   key={item.id}

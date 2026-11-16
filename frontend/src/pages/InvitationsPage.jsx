@@ -10,10 +10,8 @@ export default function InvitationsPage() {
   const [selectedCategory, setSelectedCategory] = useState(categoryFromUrl);
 
   useEffect(() => {
-    const cat = searchParams.get('category');
-    if (cat) {
-      setSelectedCategory(cat);
-    }
+    const cat = searchParams.get('category') || 'all';
+    setSelectedCategory(cat);
   }, [searchParams]);
 
   const handleCategoryChange = (catKey) => {

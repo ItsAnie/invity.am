@@ -6,6 +6,9 @@
   "nav": {
     "home": "Главная",
     "invitations": "Приглашения",
+    "allInvitations": "Все приглашения",
+    "allInvitationsDesc": "Смотреть всю коллекцию",
+    "categories": "Категории",
     "occasions": "События",
     "howItWorks": "Как это работает",
     "pricing": "Цены",

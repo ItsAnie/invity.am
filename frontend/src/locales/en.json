@@ -6,6 +6,9 @@
   "nav": {
     "home": "Home",
     "invitations": "Invitations",
+    "allInvitations": "All Invitations",
+    "allInvitationsDesc": "Explore our complete collection",
+    "categories": "Categories",
     "occasions": "Occasions",
     "howItWorks": "How It Works",
     "pricing": "Pricing",
