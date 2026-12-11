@@ -253,12 +253,23 @@
       "validationError": "Please fill in all required fields (*)"
     },
     "modal": {
-      "title": "Thank You for Choosing InvitY",
-      "subtitle": "Your order has been submitted successfully.",
-      "prompt": "How would you like to connect with our studio to discuss and finalize your invitation?",
-      "instagramButton": "Contact via Instagram",
-      "whatsappButton": "Contact via WhatsApp",
-      "closeButton": "Close"
+      "title": "Choose Messaging Platform",
+      "subtitle": "Your order has been registered successfully.",
+      "prompt": "Select how you would like to send your prepared order details to InvitY:",
+      "whatsappLabel": "WhatsApp",
+      "whatsappDesc": "Send via WhatsApp with prefilled order details",
+      "telegramLabel": "Telegram",
+      "telegramDesc": "Send directly via Telegram chat",
+      "continueButton": "Continue",
+      "closeButton": "Close",
+      "sendNote": "Simply press Send in the opened chat window.",
+      "telegramFallbackTitle": "Order message copied",
+      "telegramFallbackDesc": "Your complete order details have been copied to your clipboard. If Telegram does not prefill the message automatically, simply paste and send it.",
+      "whatsappFallbackDesc": "WhatsApp chat has opened with your prefilled order message. If it did not open automatically, click the button below.",
+      "copyButton": "Copy message",
+      "copiedBadge": "Copied",
+      "openChatButton": "Open chat again",
+      "changePlatform": "Choose another option"
     }
   },
   "contact": {

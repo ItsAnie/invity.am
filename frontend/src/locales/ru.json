@@ -253,12 +253,23 @@
       "validationError": "Пожалуйста, заполните все обязательные поля (*)"
     },
     "modal": {
-      "title": "Спасибо, что выбрали InvitY",
-      "subtitle": "Ваш заказ успешно принят.",
-      "prompt": "Как вам удобнее связаться с нами для подтверждения и обсуждения деталей заказа?",
-      "instagramButton": "Связаться в Instagram",
-      "whatsappButton": "Связаться в WhatsApp",
-      "closeButton": "Закрыть"
+      "title": "Выберите мессенджер",
+      "subtitle": "Ваш заказ успешно оформлен.",
+      "prompt": "Выберите, через какое приложение вы хотите отправить готовое сообщение с заказом в InvitY:",
+      "whatsappLabel": "WhatsApp",
+      "whatsappDesc": "Отправить через WhatsApp с готовым текстом",
+      "telegramLabel": "Telegram",
+      "telegramDesc": "Отправить напрямую в чат Telegram",
+      "continueButton": "Продолжить",
+      "closeButton": "Закрыть",
+      "sendNote": "В открывшемся чате просто нажмите кнопку «Отправить».",
+      "telegramFallbackTitle": "Текст заказа скопирован",
+      "telegramFallbackDesc": "Полный текст заказа скопирован в буфер обмена. Если сообщение не заполнилось в Telegram автоматически, просто вставьте (Paste) его и отправьте.",
+      "whatsappFallbackDesc": "Открыт чат WhatsApp с готовым текстом заказа. Если окно не открылось автоматически, нажмите кнопку ниже.",
+      "copyButton": "Скопировать текст",
+      "copiedBadge": "Скопировано",
+      "openChatButton": "Открыть чат снова",
+      "changePlatform": "Выбрать другой способ"
     }
   },
   "contact": {

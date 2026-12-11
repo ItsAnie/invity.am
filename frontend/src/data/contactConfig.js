@@ -2,6 +2,11 @@
  * InvitY Contact Configuration
  * Replace these placeholder values with your real contact details anytime.
  */
+export const CONTACT_CONFIG = {
+  whatsapp: "YOUR_WHATSAPP_NUMBER",
+  telegram: "YOUR_TELEGRAM_USERNAME",
+};
+
 export const contactConfig = {
   // Brand name
   brandName: "InvitY",

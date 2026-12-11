@@ -14,7 +14,7 @@ export const invitationsData = [
     },
     category: "wedding",
     price: 15000,
-    image: "https://elaris-am.vercel.app/assets/framy-img1-D6yLi5VY.png",
+    image: "/invitations/framy-img1.png",
     previewUrl: "https://example.com/preview/invitation-001",
     description: {
       hy: "Ոսկեզօծ շեշտադրումներով և մինիմալիստական էսթետիկայով շքեղ հրավիրատոմս:",

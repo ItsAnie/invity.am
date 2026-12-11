@@ -109,10 +109,26 @@ export default function OrderSection({ preselectedInvitation, preselectedPackage
       groomName: isWeddingOrEngagement ? formData.groomName.trim() : null,
     };
 
+    const formSnapshot = {
+      ...formData,
+      name: formData.name.trim(),
+      brideName: isWeddingOrEngagement ? formData.brideName.trim() : '',
+      groomName: isWeddingOrEngagement ? formData.groomName.trim() : '',
+      phone: formData.phone.trim(),
+      email: formData.email.trim(),
+      preferredInvitation: formData.preferredInvitation.trim(),
+      eventDate: formData.eventDate,
+      message: formData.message.trim(),
+    };
+
     try {
       const res = await submitOrder(submissionPayload);
+      const serverData = res?.data || res || {};
       setStatus('success');
-      setSubmittedOrderDetails(res?.data || res || {});
+      setSubmittedOrderDetails({
+        ...formSnapshot,
+        id: serverData.id || serverData._id || '',
+      });
       setIsModalOpen(true);
 
       // Gentle celebratory confetti in InvitY colors
