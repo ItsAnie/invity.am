@@ -3,8 +3,8 @@
  * Replace these placeholder values with your real contact details anytime.
  */
 export const CONTACT_CONFIG = {
-  whatsapp: "YOUR_WHATSAPP_NUMBER",
-  telegram: "YOUR_TELEGRAM_USERNAME",
+  whatsapp: "+374 77720782",
+  telegram: "InvitY_am",
 };
 
 export const contactConfig = {
@@ -16,19 +16,17 @@ export const contactConfig = {
   phoneRaw: "+37477720782",
   
   // Social media
-  instagramUrl: "https://www.instagram.com/elaris_digi?stkn=MXM4bzl6bm1za2ZoNg",
-  instagramHandle: "@invity_invitations",
+  instagramUrl: "https://www.instagram.com/invity.am/",
+  instagramHandle: "@invity.am",
   
-  telegramUrl: "https://t.me/elaris_invitations",
-  telegramHandle: "@invity_invitations",
+  telegramUrl: "https://t.me/InvitY_am",
+  telegramHandle: "@invity_am",
   
   whatsappUrl: "https://wa.me/37477720782",
   
   // Physical / city location
   location: "Vagharshapat, Armenia",
   
-  // Working hours
-  workingHours: "10:00 - 21:00"
 };
 
 export default contactConfig;

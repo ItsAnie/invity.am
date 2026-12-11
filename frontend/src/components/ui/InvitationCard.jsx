@@ -41,10 +41,11 @@ export default function InvitationCard({ invitation, onOrder, darkTheme = false 
             alt={title}
             loading="lazy"
             className="w-full h-full object-contain p-2.5 transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          
           />
 
           {/* Category Tag Overlay */}
-          <div
+          {/* <div
             className={`absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider font-semibold shadow-sm backdrop-blur-md ${
               darkTheme
                 ? 'bg-invity-navy/85 border border-white/20 text-invity-cream'
@@ -52,7 +53,7 @@ export default function InvitationCard({ invitation, onOrder, darkTheme = false 
             }`}
           >
             {categoryLabel}
-          </div>
+          </div> */}
 
           {/* Price Tag Overlay */}
           <div
