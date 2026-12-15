@@ -71,9 +71,6 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
             <div>
-              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-invity-gold mb-2 block">
-                {t('catalog.badge')}
-              </span>
               <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-invity-cream tracking-tight">
                 {t('catalog.title')}
               </h2>
@@ -121,9 +118,6 @@ export default function HomePage() {
         />
 
         <div className="max-w-4xl mx-auto px-5 relative z-10">
-          <div className="w-12 h-12 rounded-2xl bg-white/[0.06] border border-white/10 text-invity-gold flex items-center justify-center mx-auto mb-6 shadow-sm">
-            <Sparkles className="w-6 h-6 stroke-[1.75]" />
-          </div>
           
           <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-invity-cream tracking-tight leading-tight">
             {t('hero.title')}

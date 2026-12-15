@@ -78,13 +78,6 @@ export default function InvitationCard({ invitation, onOrder, darkTheme = false 
           >
             {title}
           </h3>
-          <p
-            className={`mt-1.5 text-xs leading-relaxed line-clamp-2 ${
-              darkTheme ? 'text-invity-text-muted-on-dark' : 'text-invity-text-muted'
-            }`}
-          >
-            {description}
-          </p>
         </div>
 
         {/* Action Buttons */}

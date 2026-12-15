@@ -23,11 +23,6 @@ export default function HeroSection({ onViewInvitations, onOrderClick }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           {/* Left Column: Copy, Trust Signals & Actions */}
           <div className="lg:col-span-7 space-y-7 text-center lg:text-left">
-            {/* Pill Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-invity-cream-card border border-invity-border shadow-invity-soft text-xs font-medium text-invity-navy tracking-wide">
-              <Sparkles className="w-3.5 h-3.5 text-invity-gold animate-pulse-subtle" aria-hidden="true" />
-              <span>InvitY Studio • {t('hero.badge')}</span>
-            </div>
 
             {/* Main Headline: Editorial luxury typography */}
             <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-[3.75rem] font-normal text-invity-navy tracking-tight leading-[1.12]">
@@ -79,41 +74,6 @@ export default function HeroSection({ onViewInvitations, onOrderClick }) {
           {/* Right Column: Layered Multi-Device Visual Showcase with Floating Badges */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-md sm:max-w-lg">
-              {/* Floating Badge 1: Music Soundtrack */}
-              <div className="absolute -top-4 -left-3 sm:-left-6 z-20 bg-invity-cream-card/90 backdrop-blur-md border border-invity-border rounded-2xl px-3.5 py-2.5 shadow-invity-card flex items-center gap-2.5 animate-float-slow hidden sm:flex">
-                <div className="w-8 h-8 rounded-xl bg-invity-navy text-invity-gold flex items-center justify-center shadow-sm">
-                  <Music className="w-4 h-4" aria-hidden="true" />
-                </div>
-                <div>
-                  <span className="text-[10px] uppercase tracking-wider font-semibold text-invity-text-muted block">Soundtrack</span>
-                  <div className="flex items-center gap-1">
-                    <span className="w-1 h-2 bg-invity-gold rounded-full animate-pulse" />
-                    <span className="w-1 h-3.5 bg-invity-gold rounded-full animate-pulse delay-75" />
-                    <span className="w-1 h-2.5 bg-invity-gold rounded-full animate-pulse delay-150" />
-                    <span className="text-xs font-medium text-invity-navy ml-1">Instrumental Melody</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Floating Badge 2: Live RSVP Confirmation */}
-              <div className="absolute -bottom-4 -left-2 sm:-left-4 z-20 bg-invity-cream-card/90 backdrop-blur-md border border-invity-border rounded-2xl px-4 py-2.5 shadow-invity-card flex items-center gap-3 animate-float-delayed hidden sm:flex">
-                <div className="w-8 h-8 rounded-xl bg-[#25D366]/15 text-[#25D366] flex items-center justify-center">
-                  <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
-                </div>
-                <div>
-                  <span className="text-[10px] uppercase tracking-wider font-semibold text-invity-text-muted block">RSVP System</span>
-                  <span className="text-xs font-semibold text-invity-navy">Instant Guest Response</span>
-                </div>
-              </div>
-
-              {/* Floating Badge 3: GPS Map Navigation */}
-              <div className="absolute top-1/3 -right-3 sm:-right-6 z-20 bg-invity-cream-card/90 backdrop-blur-md border border-invity-border rounded-2xl px-3.5 py-2 shadow-invity-card flex items-center gap-2.5 animate-float-slow hidden sm:flex">
-                <div className="w-7 h-7 rounded-xl bg-invity-navy text-invity-cream flex items-center justify-center">
-                  <MapPin className="w-3.5 h-3.5 text-invity-gold" aria-hidden="true" />
-                </div>
-                <span className="text-xs font-medium text-invity-navy">1-Tap GPS Navigation</span>
-              </div>
-
               {/* Main Invitation Mockup Artwork */}
               <div className="relative rounded-3xl p-3 bg-gradient-to-tr from-invity-border/40 to-white/60 shadow-invity-hover border border-white/80">
                 <img
