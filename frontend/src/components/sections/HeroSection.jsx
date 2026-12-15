@@ -55,9 +55,9 @@ export default function HeroSection({ onViewInvitations, onOrderClick }) {
             </div>
 
             {/* Trust Metrics Bar */}
-            <div className="pt-6 border-t border-invity-border/70 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-center lg:text-left">
+            {/* <div className="pt-6 border-t border-invity-border/70 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-center lg:text-left">
               <div>
-                <span className="block font-serif text-xl sm:text-2xl font-semibold text-invity-navy">500+</span>
+                <span className="block font-serif text-xl sm:text-2xl font-semibold text-invity-navy">01</span>
                 <span className="text-[11px] sm:text-xs text-invity-text-muted">{t('hero.stats.invitations')}</span>
               </div>
               <div className="border-x border-invity-border/60 px-2 sm:px-4">
@@ -68,7 +68,7 @@ export default function HeroSection({ onViewInvitations, onOrderClick }) {
                 <span className="block font-serif text-xl sm:text-2xl font-semibold text-invity-navy">100%</span>
                 <span className="text-[11px] sm:text-xs text-invity-text-muted">{t('hero.stats.satisfaction')}</span>
               </div>
-            </div>
+            </div> */}
           </div>
 
           {/* Right Column: Layered Multi-Device Visual Showcase with Floating Badges */}
