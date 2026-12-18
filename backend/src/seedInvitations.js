@@ -4,13 +4,13 @@ const invitations = [
   {
     id: 'invitation-001',
     title: {
-      hy: 'Elegant',
-      ru: 'Elegant',
-      en: 'Elegant'
+      hy: 'Elegance',
+      ru: 'Elegance',
+      en: 'Elegance'
     },
     category: 'wedding',
-    price: 11000,
-    image: 'https://elaris-am.vercel.app/assets/framy-img1-DiNoN5Q5.png',
+    price: 13000,
+    image: 'https://invity-am.vercel.app/invitations/framy-img1.png',
     previewUrl: 'https://elegant-wedding-phi.vercel.app/',
     description: {
       hy: 'Նուրբ շեշտադրումներով և մինիմալիստական էսթետիկայով շքեղ հրավիրատոմս:',
@@ -23,13 +23,13 @@ const invitations = [
   {
     id: 'invitation-002',
     title: {
-      hy: 'Luxury',
-      ru: 'Luxury',
-      en: 'Luxury'
+      hy: 'Velvet',
+      ru: 'Velvet',
+      en: 'Velvet'
     },
     category: 'wedding',
-    price: 11000,
-    image: 'https://elaris-am.vercel.app/assets/framy-img2-BFg_eHwd.png',
+    price: 13000,
+    image: 'https://invity-am.vercel.app/invitations/framy-img2.png',
     previewUrl: 'https://luxe-invitation.vercel.app/',
     description: {
       hy: 'Տաք երանգներ, անիմացիոն վառ շեշտադրումներ և ռոմանտիկ մթնոլորտ:',
@@ -40,35 +40,16 @@ const invitations = [
   },
 
   {
-    id: 'invitation-003',
-    title: {
-      hy: 'Velvet Promise',
-      ru: 'Velvet Promise',
-      en: 'Velvet Promise'
-    },
-    category: 'engagement',
-    price: 12500,
-    image: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80',
-    previewUrl: 'https://example.com/preview/invitation-003',
-    description: {
-      hy: 'Նուրբ և ջերմ ձևավորում նշանադրության արարողության համար՝ անհատական երաժշտությամբ:',
-      ru: 'Изысканный и теплый дизайн для церемонии помолвки с индивидуальной музыкой.',
-      en: 'Warm and graceful design crafted for engagement celebrations with custom music.'
-    },
-    features: ['rsvp', 'map', 'music', 'countdown']
-  },
-
-  {
     id: 'invitation-004',
     title: {
-      hy: 'Golden Jubilee',
-      ru: 'Golden Jubilee',
-      en: 'Golden Jubilee'
+      hy: 'Bluebell',
+      ru: 'Bluebell',
+      en: 'Bluebell'
     },
     category: 'birthday',
     price: 10900,
-    image: 'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=800&q=80',
-    previewUrl: 'https://example.com/preview/invitation-004',
+    image: 'https://invity-am.vercel.app/invitations/birthday.png',
+    previewUrl: 'https://birthday-invitation-omega.vercel.app/',
     description: {
       hy: 'Վառ, ժամանակակից և հանդիսավոր դիզայն ծննդյան տոնակատարությունների համար:',
       ru: 'Яркий, современный и торжественный дизайн для празднования дня рождения.',
@@ -78,35 +59,16 @@ const invitations = [
   },
 
   {
-    id: 'invitation-005',
-    title: {
-      hy: 'Angelic Light',
-      ru: 'Angelic Light',
-      en: 'Angelic Light'
-    },
-    category: 'baptism',
-    price: 11900,
-    image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80',
-    previewUrl: 'https://example.com/preview/invitation-005',
-    description: {
-      hy: 'Լուսավոր և օրհնված ձևավորում մկրտության սրբազան խորհրդի համար:',
-      ru: 'Светлый и одухотворенный дизайн для таинства крещения.',
-      en: 'Luminous, pure, and spiritual aesthetic crafted for holy baptism ceremonies.'
-    },
-    features: ['map', 'countdown', 'music', 'rsvp']
-  },
-
-  {
     id: 'invitation-006',
     title: {
-      hy: 'White Blossom',
-      ru: 'White Blossom',
-      en: 'White Blossom'
+      hy: 'Classic',
+      ru: 'Classic',
+      en: 'Classic'
     },
     category: 'wedding',
     price: 13900,
-    image: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80',
-    previewUrl: 'https://example.com/preview/invitation-006',
+    image: 'https://invity-am.vercel.app/invitations/museum.png',
+    previewUrl: 'https://elaris-wedding-003.vercel.app/',
     description: {
       hy: 'Նրբաճաշակ սպիտակ ծաղիկների կոմպոզիցիա և թեթև անիմացիոն էֆեկտներ:',
       ru: 'Композиция из белых цветов с деликатными анимационными эффектами.',
@@ -114,44 +76,6 @@ const invitations = [
     },
     features: ['rsvp', 'map', 'countdown', 'gallery']
   },
-
-  {
-    id: 'invitation-007',
-    title: {
-      hy: 'Prestige Gala',
-      ru: 'Prestige Gala',
-      en: 'Prestige Gala'
-    },
-    category: 'corporate',
-    price: 18500,
-    image: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80',
-    previewUrl: 'https://example.com/preview/invitation-007',
-    description: {
-      hy: 'Կորպորատիվ բարձրակարգ հանդիպումների, գալա երեկոների և պաշտոնական ընդունելությունների համար:',
-      ru: 'Для статусных корпоративных мероприятий, гала-вечеров и официальных приемов.',
-      en: 'Polished and sophisticated digital invitation for executive galas and corporate summits.'
-    },
-    features: ['rsvp', 'map', 'schedule', 'countdown']
-  },
-
-  {
-    id: 'invitation-008',
-    title: {
-      hy: 'Eternal Whisper',
-      ru: 'Eternal Whisper',
-      en: 'Eternal Whisper'
-    },
-    category: 'engagement',
-    price: 12900,
-    image: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80',
-    previewUrl: 'https://example.com/preview/invitation-008',
-    description: {
-      hy: 'Ռոմանտիկ մինիմալիզմ նշանադրության և սիրո խոստման արարողության համար:',
-      ru: 'Романтический минимализм для церемонии помолвки и клятвы любви.',
-      en: 'Romantic minimalism celebrating engagement promises and love stories.'
-    },
-    features: ['rsvp', 'map', 'music', 'countdown', 'gallery']
-  }
 ];
 
 async function seedInvitations() {

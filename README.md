@@ -203,7 +203,7 @@ To add a new invitation design:
   },
   category: "wedding", // wedding, engagement, birthday, baptism, baby, corporate, anniversary, other
   price: 15000,
-  image: "https://images.unsplash.com/...",
+  image: "https://invity-am.vercel.app/invitations/...",
   previewUrl: "https://your-real-invitation-url.com", // <-- Replace with your real URL!
   description: {
     hy: "...",
