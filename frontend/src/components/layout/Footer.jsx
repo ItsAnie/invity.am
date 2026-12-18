@@ -49,7 +49,7 @@ export default function Footer() {
       />
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
-        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/10">
           {/* Col 1 & 2: Brand & Description */}
           <div className="lg:col-span-2 space-y-4">
             <Logo variant="light" size="lg" showSubtitle={true} onClick={scrollToTop} />
@@ -103,7 +103,7 @@ export default function Footer() {
           </div>
 
           {/* Col 4: Occasions */}
-          <div>
+          {/* <div>
             <h4 className="font-serif text-base font-semibold text-invity-cream mb-4">
               {t('footer.occasions')}
             </h4>
@@ -120,7 +120,7 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </div> */}
 
           {/* Col 5: Contact Info */}
           <div className="space-y-4">

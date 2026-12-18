@@ -61,7 +61,6 @@ export default function LanguageSwitcher({ className = '' }) {
         aria-label="Select language"
       >
         <span className="text-xs" aria-hidden="true">{activeOption.flag}</span>
-        <span className="font-sans text-[13px]">{activeOption.label}</span>
         <ChevronDown
           className={`w-3.5 h-3.5 text-elaris-text-muted transition-transform duration-200 ${
             isOpen ? 'rotate-180' : ''
